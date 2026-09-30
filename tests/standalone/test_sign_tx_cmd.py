@@ -5,7 +5,7 @@ from application_client.stellar_command_sender import Errors, StellarCommandSend
 from ragger.error import ExceptionRAPDU
 from stellar_sdk import Keypair
 from stellar_sdk.utils import sha256
-from utils import (
+from application_client.utils import (
     ROOT_SCREENSHOT_PATH,
     SettingsId,
     configure_device_settings,

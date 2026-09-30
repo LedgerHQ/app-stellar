@@ -4,7 +4,7 @@ from pathlib import Path
 from ledgered.devices import DeviceType
 from ragger.navigator import NavIns, NavInsID
 
-ROOT_SCREENSHOT_PATH = Path(__file__).parent.resolve()
+ROOT_SCREENSHOT_PATH = Path(__file__).parent.parent.resolve() / "standalone"
 
 
 def get_testcases_names(class_type: type, filter: str | None = None) -> list[str]:

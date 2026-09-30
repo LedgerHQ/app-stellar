@@ -3,5 +3,5 @@ build_directory = "./"
 sdk = "Rust"
 devices = ["nanox", "nanos+", "stax", "flex", "apex_p"]
 
-[tests]
-pytest_directory = "./tests/"
+[pytest.standalone]
+directory = "./tests/standalone/"

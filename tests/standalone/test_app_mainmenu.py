@@ -1,6 +1,6 @@
 from ledgered.devices import DeviceType
 from ragger.navigator import NavInsID
-from utils import ROOT_SCREENSHOT_PATH
+from application_client.utils import ROOT_SCREENSHOT_PATH
 
 
 def test_app_mainmenu(device, navigator, test_name):

@@ -1,6 +1,6 @@
 from application_client.stellar_command_sender import StellarCommandSender
 from ledgered.devices import DeviceType
-from utils import SettingsId, configure_device_settings
+from application_client.utils import SettingsId, configure_device_settings
 
 
 def test_get_configuration(backend, device):

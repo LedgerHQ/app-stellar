@@ -2,7 +2,7 @@ import pytest
 from application_client.stellar_command_sender import Errors, StellarCommandSender
 from ragger.error import ExceptionRAPDU
 from stellar_sdk import Keypair, StrKey
-from utils import ROOT_SCREENSHOT_PATH
+from application_client.utils import ROOT_SCREENSHOT_PATH
 
 from dataset import MNEMONIC
 
