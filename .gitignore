@@ -17,6 +17,7 @@ __pycache__/
 .eggs/
 .python-version
 .venv
+venv/
 
 # Related to the Ledger VSCode extension
 # Virtual env for sideload (macOS and Windows)
@@ -28,3 +29,9 @@ build/
 .envrc
 .DS_Store
 .idea/
+
+# Swap tests dependencies (cloned by tests/swap/helper_tool_clone_dependencies.py)
+tests/swap/.test_dependencies/app-exchange/
+tests/swap/.test_dependencies/app-ethereum/
+tests/swap/.test_dependencies/main/app-exchange/build/
+tests/swap/.test_dependencies/libraries/app-ethereum/build/
