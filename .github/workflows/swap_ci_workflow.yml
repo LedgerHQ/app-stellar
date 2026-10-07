@@ -11,8 +11,9 @@ on:
   
 jobs:
   job_functional_tests:
-    uses: LedgerHQ/app-exchange/.github/workflows/reusable_swap_functional_tests.yml@develop
+    uses: LedgerHQ/app-exchange-dev/.github/workflows/reusable_swap_functional_tests.yml@develop
     with:
       branch_for_stellar: ${{ github.ref }}
       test_filter: '"XLM or xlm or Stellar or stellar"'
-      repo_for_stellar: ${{ github.repository }}
+    secrets:
+      token: ${{ secrets.CI_BOT_TOKEN }}
