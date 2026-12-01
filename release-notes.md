@@ -1,5 +1,11 @@
 # Release Notes
 
+## v6.1.1
+
+### Updated
+
+- Built with the built-in Rust targets (`thumbv6m-none-eabi`, `thumbv8m.main-none-eabi`) instead of the custom target specs, and `ledger_device_sdk` 1.47.1.
+
 ## v6.1.0
 
 ### Added
