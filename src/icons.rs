@@ -18,14 +18,14 @@
 use ledger_device_sdk::include_gif;
 use ledger_device_sdk::nbgl::NbglGlyph;
 
-#[cfg(target_os = "apex_p")]
+#[cfg(ledger_device = "apex_p")]
 pub const STELLAR: NbglGlyph =
     NbglGlyph::from_include(include_gif!("glyphs/stellar_48x48.png", NBGL));
 
-#[cfg(any(target_os = "stax", target_os = "flex"))]
+#[cfg(any(ledger_device = "stax", ledger_device = "flex"))]
 pub const STELLAR: NbglGlyph =
     NbglGlyph::from_include(include_gif!("glyphs/stellar_64x64.gif", NBGL));
 
-#[cfg(any(target_os = "nanosplus", target_os = "nanox"))]
+#[cfg(any(ledger_device = "nanosplus", ledger_device = "nanox"))]
 pub const STELLAR: NbglGlyph =
     NbglGlyph::from_include(include_gif!("glyphs/stellar_14x14.gif", NBGL));
