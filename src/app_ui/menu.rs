@@ -26,7 +26,8 @@ pub fn ui_menu_main() -> NbglHomeAndSettings {
     // Display the home screen.
     NbglHomeAndSettings::new()
         .glyph(&icons::STELLAR)
-        .settings(settings.get_mut(), &settings_strings)
+        // SAFETY: the storage is only accessed through this reference while the settings are shown.
+        .nvm_settings(unsafe { settings.get_mut() }, &settings_strings)
         .infos(
             "Stellar",
             env!("CARGO_PKG_VERSION"),

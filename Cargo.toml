@@ -1,13 +1,13 @@
 [package]
 name = "stellar"
-version = "6.1.0"
+version = "6.1.1"
 authors = ["overcat"]
 edition = "2021"
 
 [dependencies]
 escape-bytes = { version = "0.1.1", default-features = false }
 hex = { version = "0.4.3", default-features = false, features = ["alloc"] }
-ledger_device_sdk = { version = "1.37.0" }
+ledger_device_sdk = { version = "1.47.1" }
 stellarlib = { path = "./stellarlib" }
 stellar-strkey = { version = "0.0.18", default-features = false }
 swap-utils = { path = "./swap-utils" }
@@ -26,6 +26,7 @@ curve = ["ed25519"]
 flags = "0xa00"
 path = ["44'/148'"]
 name = "Stellar"
+builtin_target = true
 nanosplus = { icon = "icons/stellar_14x14.gif" }
 nanox = { icon = "icons/stellar_14x14.gif" }
 stax = { icon = "icons/stellar_32x32.gif" }
@@ -34,5 +35,5 @@ apex_p = { icon = "icons/stellar_32x32.png" }
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = [
-    'cfg(target_os, values("apex_p", "stax", "flex", "nanos", "nanox", "nanosplus"))',
+    'cfg(ledger_device, values("apex_p", "stax", "flex", "nanos", "nanox", "nanosplus"))',
 ] }

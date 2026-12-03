@@ -17,7 +17,6 @@
 
 use ledger_device_sdk::nbgl::SETTINGS_SIZE;
 use ledger_device_sdk::nvm::*;
-use ledger_device_sdk::NVMData;
 use stellarlib::FormatConfig;
 
 /// Identifiers for every user-visible setting toggle.
@@ -37,7 +36,7 @@ impl SettingId {
     }
 
     /// Returns the name/description pair displayed in the settings UI.
-    #[cfg(any(target_os = "nanosplus", target_os = "nanox"))]
+    #[cfg(any(ledger_device = "nanosplus", ledger_device = "nanox"))]
     pub fn setting_info(self) -> (&'static str, &'static str) {
         match self {
             SettingId::BlindSigning => ("Blind Signing", "Allow blind signing"),
@@ -53,7 +52,7 @@ impl SettingId {
         }
     }
 
-    #[cfg(not(any(target_os = "nanosplus", target_os = "nanox")))]
+    #[cfg(not(any(ledger_device = "nanosplus", ledger_device = "nanox")))]
     pub fn setting_info(self) -> (&'static str, &'static str) {
         match self {
             SettingId::BlindSigning => ("Blind Signing", "Allow blind signing"),
@@ -98,9 +97,10 @@ const EXPOSED_SETTINGS: [SettingId; 5] = [
 
 const EXPOSED_SETTINGS_COUNT: usize = EXPOSED_SETTINGS.len();
 
-#[link_section = ".nvm_data"]
-static mut DATA: NVMData<AtomicStorage<[u8; SETTINGS_STORAGE_SIZE]>> =
-    NVMData::new(AtomicStorage::new(&DEFAULT_SETTINGS));
+ledger_device_sdk::nvm_data! {
+    static mut DATA: AtomicStorage<[u8; SETTINGS_STORAGE_SIZE]> =
+        AtomicStorage::new(&DEFAULT_SETTINGS);
+}
 
 /// Zero-sized handle that gives access to persisted app settings.
 #[derive(Clone, Copy)]
@@ -114,9 +114,16 @@ impl Default for Settings {
 
 impl Settings {
     #[inline(never)]
-    /// Returns mutable access to the raw persisted settings storage.
-    pub fn get_mut(&mut self) -> &mut AtomicStorage<[u8; SETTINGS_STORAGE_SIZE]> {
+    /// Returns mutable access to the raw persisted settings storage, for `nvm_settings`.
+    ///
+    /// # Safety
+    /// No other reference to the storage may be in use while the returned one is: call it
+    /// once per settings screen, and do not read the storage through another reference
+    /// while that screen is shown.
+    pub unsafe fn get_mut(&mut self) -> &'static mut AtomicStorage<[u8; SETTINGS_STORAGE_SIZE]> {
         let data = &raw mut DATA;
+        // SAFETY: the pointer to the static is valid and aligned, and the caller guarantees that
+        // no other reference to the storage is in use while the returned one is.
         unsafe { (*data).get_mut() }
     }
 
@@ -134,7 +141,9 @@ impl Settings {
     #[allow(unused)]
     /// Persists a boolean value for the given setting.
     pub fn set_setting(&mut self, setting: SettingId, value: bool) {
-        let storage = self.get_mut();
+        // SAFETY: the reference is only used in this function, which does not read the storage
+        // through another reference.
+        let storage = unsafe { self.get_mut() };
         let mut updated_data = *storage.get_ref();
         updated_data[setting.as_index()] = value as u8;
         unsafe { storage.update(&updated_data) };

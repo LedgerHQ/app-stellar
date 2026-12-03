@@ -46,6 +46,7 @@ class Errors(IntEnum):
     SW_DATA_PARSING_FAIL = 0xB005
     SW_DATA_HASH_FAIL = 0xB006
     SW_DATA_SIGN_FAIL = 0xB008
+    SW_SWAP_CHECK_FAIL = 0xB009
     SW_DATA_FORMATTING_FAIL = 0x6125
     SW_WRONG_APDU_LENGTH = 0x6A87
     SW_WRONG_P1_P2 = 0x6B00
@@ -137,6 +138,13 @@ class StellarCommandSender:
         self._send_data_chunks(InsType.SIGN_TX, messages)
         with self._send_final_chunk_async(InsType.SIGN_TX, messages[-1]) as response:
             yield response
+
+    def sign_tx_sync(self, path: str, transaction: bytes) -> RAPDU:
+        """Sign a transaction without UI interaction (e.g. in swap mode)."""
+        self._send_initial_apdu_with_path(InsType.SIGN_TX, path)
+        messages = split_message(transaction, MAX_APDU_LEN)
+        self._send_data_chunks(InsType.SIGN_TX, messages)
+        return self._send_final_chunk_sync(InsType.SIGN_TX, messages[-1])
 
     @contextmanager
     def sign_soroban_auth(self, path: str, soroban_authorization: bytes) -> Generator[None, None, None]:
